@@ -1,7 +1,7 @@
 {
-  "name": "@gilsdav/ngx-translate-router-http-loader",
+  "name": "@oengusio/ngx-translate-router-http-loader",
   "version": "3.0.0",
-  "homepage": "https://github.com/gilsdav/ngx-translate-router#readme",
+  "homepage": "https://github.com/oengusio/ngx-translate-router#readme",
   "license" : "MIT",
   "author": {
     "name": "David Gilson",
@@ -9,7 +9,7 @@
     "url": "https://github.com/gilsdav"
   },
   "peerDependencies": {
-    "@gilsdav/ngx-translate-router": ">=7.1.0",
+    "@oengusio/ngx-translate-router": ">=7.1.0",
     "@angular/common": ">=16.2.12",
     "@angular/core": ">=16.2.12",
     "@angular/router": ">=16.2.12",

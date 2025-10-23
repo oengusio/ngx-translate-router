@@ -1,9 +1,9 @@
 module.exports = {
     packages: {
-      '@gilsdav/ngx-translate-router': {
+      '@oengusio/ngx-translate-router': {
         entryPoints: { './dist': { ignore: true, } },
       },
-      '@gilsdav/ngx-translate-router-http-loader': {
+      '@oengusio/ngx-translate-router-http-loader': {
         entryPoints: { './dist': { ignore: true, } },
       }
     }

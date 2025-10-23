@@ -1,7 +1,7 @@
 {
-  "name": "@gilsdav/ngx-translate-router-scully-plugin",
+  "name": "@oengusio/ngx-translate-router-scully-plugin",
   "version": "0.0.2",
-  "homepage": "https://github.com/gilsdav/ngx-translate-router/tree/master/projects/ngx-translate-router-scully-plugin#readme",
+  "homepage": "https://github.com/oengusio/ngx-translate-router/tree/master/projects/ngx-translate-router-scully-plugin#readme",
   "license" : "MIT",
   "author": {
     "name": "David Gilson",
@@ -11,7 +11,7 @@
   "peerDependencies": {
     "@angular/common": ">=16.2.12",
     "@ngx-translate/core": ">=16.2.12",
-    "@gilsdav/ngx-translate-router": ">=7.1.0",
+    "@oengusio/ngx-translate-router": ">=7.1.0",
     "@scullyio/scully": ">=0.0.102"
   },
   "dependencies": {

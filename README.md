@@ -7,7 +7,7 @@
 [![npm version](https://badge.fury.io/js/%40gilsdav%2Fngx-translate-router-http-loader.svg)](https://badge.fury.io/js/%40gilsdav%2Fngx-translate-router-http-loader)
 * ngx-translate-router-scully-plugin
 [![npm version](https://badge.fury.io/js/%40gilsdav%2Fngx-translate-router-scully-plugin.svg)](https://badge.fury.io/js/%40gilsdav%2Fngx-translate-router-scully-plugin)
-([Documentation here](https://github.com/gilsdav/ngx-translate-router/tree/master/projects/ngx-translate-router-scully-plugin#readme))
+([Documentation here](https://github.com/oengusio/ngx-translate-router/tree/master/projects/ngx-translate-router-scully-plugin#readme))
 
 
 
@@ -17,19 +17,20 @@ Based on and extension of [ngx-translate](https://github.com/ngx-translate/core)
 
 **Version to choose :**
 
-| angular version | translate-router | http-loader | type   | remarks                 |
-|-----------------|------------------|-------------|--------|-------------------------|
+| angular version | translate-router | http-loader | type   | remarks                  |
+| --------------- | ---------------- | ----------- | ------ | ------------------------ |
 | 6 - 7           | 1.0.2            | 1.0.1       | legacy |
 | 7               | 1.7.3            | 1.1.0       | legacy |
 | 8               | 2.2.3            | 1.1.0       | legacy |
 | 8 - 12          | 3.1.9            | 1.1.2       | active |
 | 13              | 4.0.1            | 2.0.0       | active |
-| 14              | 5.1.1            | 2.0.0       | active | need rxjs 7 or higher   |
-| 15              | 6.0.0            | 2.0.0       | active | minimum angular 15.0.3  |
-| 15.1            | 6.1.0            | 2.0.0       | active | minimum angular 15.1.0  |
-| 16              | 7.0.0            | 2.0.0       | active | minimum angular 16      |
-| 17              | 7.1.0            | 2.0.0       | active | optional standalone API |
-| 18              | 7.2.1            | 2.0.0       | active |  |
+| 14              | 5.1.1            | 2.0.0       | active | need rxjs 7 or higher    |
+| 15              | 6.0.0            | 2.0.0       | active | minimum angular 15.0.3   |
+| 15.1            | 6.1.0            | 2.0.0       | active | minimum angular 15.1.0   |
+| 16              | 7.0.0            | 2.0.0       | active | minimum angular 16       |
+| 17              | 7.1.0            | 2.0.0       | active | optional standalone API  |
+| 18              | 7.2.1            | 2.0.0       | active |                          |
+| 18              | 8.0.0            | 2.0.0       | active | @ngx-translate/core v17+ |
 
 Demo project can be found under sub folder `src`.
 
@@ -66,12 +67,12 @@ Demo project can be found under sub folder `src`.
 ## Installation
 
 ```
-npm install --save @gilsdav/ngx-translate-router
+npm install --save @oengusio/ngx-translate-router
 ```
 
 ## Usage
 
-In order to use `@gilsdav/ngx-translate-router` you must initialize it with following information:
+In order to use `@oengusio/ngx-translate-router` you must initialize it with following information:
 * Available languages/locales
 * Prefix for route segment translations
 * Routes to be translated
@@ -79,7 +80,7 @@ In order to use `@gilsdav/ngx-translate-router` you must initialize it with foll
 ### Initialize "module"
 
 #### Module mode
-`import {LocalizeRouterModule} from '@gilsdav/ngx-translate-router';`
+`import {LocalizeRouterModule} from '@oengusio/ngx-translate-router';`
 Module can be initialized either using static file or manually by passing necessary values.
 
 *Be careful to import this module after the standard RouterModule and the TranslateModule. This should be done for the main router as well as for lazy loaded ones.*
@@ -125,7 +126,7 @@ You are also able to import `LocalizeRouterPipe` into your standalone components
 
 #### Http loader
 
-In order to use Http loader for config files, you must include `@gilsdav/ngx-translate-router-http-loader` package and use its `LocalizeRouterHttpLoader`. 
+In order to use Http loader for config files, you must include `@oengusio/ngx-translate-router-http-loader` package and use its `LocalizeRouterHttpLoader`. 
 
 ```ts
 import {BrowserModule} from "@angular/platform-browser";
@@ -133,8 +134,8 @@ import {NgModule} from '@angular/core';
 import {Location} from '@angular/common';
 import {HttpClientModule, HttpClient} from '@angular/common/http';
 import {TranslateModule} from '@ngx-translate/core';
-import {LocalizeRouterModule} from '@gilsdav/ngx-translate-router';
-import {LocalizeRouterHttpLoader} from '@gilsdav/ngx-translate-router-http-loader';
+import {LocalizeRouterModule} from '@oengusio/ngx-translate-router';
+import {LocalizeRouterHttpLoader} from '@oengusio/ngx-translate-router-http-loader';
 import {RouterModule} from '@angular/router';
 
 import {routes} from './app.routes';
@@ -188,14 +189,14 @@ export class ChildModule { }
    ```
    
 #### Initialization config
-Apart from providing routes which are mandatory, and parser loader you can provide additional configuration for more granular setting of `@gilsdav/ngx-translate-router`. More information at [LocalizeRouterConfig](#localizerouterconfig). 
+Apart from providing routes which are mandatory, and parser loader you can provide additional configuration for more granular setting of `@oengusio/ngx-translate-router`. More information at [LocalizeRouterConfig](#localizerouterconfig). 
 
 ### Server side
 
-In order to use `@gilsdav/ngx-translate-router` in Angular universal application (SSR) you need to:
+In order to use `@oengusio/ngx-translate-router` in Angular universal application (SSR) you need to:
 
 1. [Initialize the module](#initialize-module)
-2. In case you opted for initializing with Http loader, you need to take care of static file location. `@gilsdav/ngx-translate-router-http-loader` by default will try loading the config file from `assets/locales.json`. This is a relative path which won't work with SSR. You could use one of the following approaches,
+2. In case you opted for initializing with Http loader, you need to take care of static file location. `@oengusio/ngx-translate-router-http-loader` by default will try loading the config file from `assets/locales.json`. This is a relative path which won't work with SSR. You could use one of the following approaches,
     1. Creating a factory function to override the default location with an absolute URL 
         ```ts
         export function localizeLoaderFactory(translate: TranslateService, location: Location, settings: LocalizeRouterSettings, http: HttpClient) {
@@ -289,7 +290,7 @@ imports: [
 
 ### How it works
 
-`@gilsdav/ngx-translate-router` intercepts Router initialization and translates each `path` and `redirectTo` path of Routes.
+`@oengusio/ngx-translate-router` intercepts Router initialization and translates each `path` and `redirectTo` path of Routes.
 The translation process is done with [ngx-translate](https://github.com/ngx-translate/core). In order to separate 
 router translations from normal application translations we use `prefix`. Default value for prefix is `ROUTES.`. Finally, in order to avoid accidentally translating a URL segment that should not be translated, you can optionally use `escapePrefix` so the prefix gets stripped and the segment doesn't get translated. Default `escapePrefix` is unset. 
 
@@ -305,7 +306,7 @@ Example to escape the translation of the segment with `escapePrefix: '!'`
 { path: '!home/first' ... } -> '/fr/home/premier'
 ```
 
-Upon every route change `@gilsdav/ngx-translate-router` kicks in to check if there was a change to language. Translated routes are prepended with two letter language code:
+Upon every route change `@oengusio/ngx-translate-router` kicks in to check if there was a change to language. Translated routes are prepended with two letter language code:
 ```
 http://yourpath/home -> http://yourpath/en/home
 ```
@@ -344,7 +345,7 @@ Setting this flag on sub route has no effect as parent route would already have 
 `LocalizeRouter` depends on `ngx-translate` core service and automatically initializes it with selected locales.
 Following code is run on `LocalizeParser` init:
 ```ts
-this.translate.setDefaultLang(cachedLanguage || languageOfBrowser || firstLanguageFromConfig);
+this.translate.setFallbackLang(cachedLanguage || languageOfBrowser || firstLanguageFromConfig);
 // ...
 this.translate.use(languageFromUrl || cachedLanguage || languageOfBrowser || firstLanguageFromConfig);
 ```
@@ -527,7 +528,7 @@ export function localizeLoaderFactory(translate: TranslateService, location: Loc
 ## API
 ### LocalizeRouterModule
 #### Methods:
-- `forRoot(routes: Routes, config: LocalizeRouterConfig = {}): ModuleWithProviders`: Main initializer for @gilsdav/ngx-translate-router. Can provide custom configuration for more granular settings.
+- `forRoot(routes: Routes, config: LocalizeRouterConfig = {}): ModuleWithProviders`: Main initializer for @oengusio/ngx-translate-router. Can provide custom configuration for more granular settings.
 - `forChild(routes: Routes): ModuleWithProviders`: Child module initializer for providing child routes.
 ### LocalizeRouterConfig
 #### Properties
@@ -614,8 +615,8 @@ Licensed under MIT
 
 ## Thanks
 Thanks to all our contributors
-<a href="https://github.com/gilsdav/ngx-translate-router/graphs/contributors">
-  <img src="https://contributors-img.web.app/image?repo=gilsdav/ngx-translate-router" />
+<a href="https://github.com/oengusio/ngx-translate-router/graphs/contributors">
+  <img src="https://contributors-img.web.app/image?repo=oengusio/ngx-translate-router" />
 </a>
 
 As well as to all the contributors of the initial project

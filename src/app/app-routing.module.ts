@@ -9,9 +9,9 @@ import {
   LocalizeRouterModule, LocalizeParser, ManualParserLoader, CacheMechanism,
   LocalizeRouterSettings, withLocalizeRouter,
   LocalizeRouterService
-} from '@gilsdav/ngx-translate-router';
+} from '@oengusio/ngx-translate-router';
 
-import { LocalizeRouterHttpLoader } from '@gilsdav/ngx-translate-router-http-loader';
+import { LocalizeRouterHttpLoader } from '@oengusio/ngx-translate-router-http-loader';
 
 import { HomeComponent } from './home/home.component';
 import { NotFoundComponent } from './not-found/not-found.component';

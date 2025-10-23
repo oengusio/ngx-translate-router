@@ -1,4 +1,4 @@
-import { ManualParserLoader, CacheMechanism } from '@gilsdav/ngx-translate-router';
+import { ManualParserLoader, CacheMechanism } from '@oengusio/ngx-translate-router';
 import { TranslateService, TranslateDefaultParser, TranslateStore, FakeMissingTranslationHandler } from '@ngx-translate/core';
 import { Location, LocationStrategy, LocationChangeListener } from '@angular/common';
 import { join } from 'path';
