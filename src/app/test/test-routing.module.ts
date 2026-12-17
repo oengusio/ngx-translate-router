@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
-import { LocalizeRouterModule } from '@oengusio/ngx-translate-router';
+import { LocalizeRouterModule } from '@oengus/ngx-translate-router';
 
 import { BobComponent } from './bob/bob.component';
 

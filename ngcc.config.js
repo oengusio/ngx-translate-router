@@ -1,9 +1,9 @@
 module.exports = {
     packages: {
-      '@oengusio/ngx-translate-router': {
+      '@oengus/ngx-translate-router': {
         entryPoints: { './dist': { ignore: true, } },
       },
-      '@oengusio/ngx-translate-router-http-loader': {
+      '@oengus/ngx-translate-router-http-loader': {
         entryPoints: { './dist': { ignore: true, } },
       }
     }

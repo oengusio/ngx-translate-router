@@ -67,12 +67,12 @@ Demo project can be found under sub folder `src`.
 ## Installation
 
 ```
-npm install --save @oengusio/ngx-translate-router
+npm install --save @oengus/ngx-translate-router
 ```
 
 ## Usage
 
-In order to use `@oengusio/ngx-translate-router` you must initialize it with following information:
+In order to use `@oengus/ngx-translate-router` you must initialize it with following information:
 * Available languages/locales
 * Prefix for route segment translations
 * Routes to be translated
@@ -80,7 +80,7 @@ In order to use `@oengusio/ngx-translate-router` you must initialize it with fol
 ### Initialize "module"
 
 #### Module mode
-`import {LocalizeRouterModule} from '@oengusio/ngx-translate-router';`
+`import {LocalizeRouterModule} from '@oengus/ngx-translate-router';`
 Module can be initialized either using static file or manually by passing necessary values.
 
 *Be careful to import this module after the standard RouterModule and the TranslateModule. This should be done for the main router as well as for lazy loaded ones.*
@@ -126,7 +126,7 @@ You are also able to import `LocalizeRouterPipe` into your standalone components
 
 #### Http loader
 
-In order to use Http loader for config files, you must include `@oengusio/ngx-translate-router-http-loader` package and use its `LocalizeRouterHttpLoader`. 
+In order to use Http loader for config files, you must include `@oengus/ngx-translate-router-http-loader` package and use its `LocalizeRouterHttpLoader`. 
 
 ```ts
 import {BrowserModule} from "@angular/platform-browser";
@@ -134,8 +134,8 @@ import {NgModule} from '@angular/core';
 import {Location} from '@angular/common';
 import {HttpClientModule, HttpClient} from '@angular/common/http';
 import {TranslateModule} from '@ngx-translate/core';
-import {LocalizeRouterModule} from '@oengusio/ngx-translate-router';
-import {LocalizeRouterHttpLoader} from '@oengusio/ngx-translate-router-http-loader';
+import {LocalizeRouterModule} from '@oengus/ngx-translate-router';
+import {LocalizeRouterHttpLoader} from '@oengus/ngx-translate-router-http-loader';
 import {RouterModule} from '@angular/router';
 
 import {routes} from './app.routes';
@@ -189,14 +189,14 @@ export class ChildModule { }
    ```
    
 #### Initialization config
-Apart from providing routes which are mandatory, and parser loader you can provide additional configuration for more granular setting of `@oengusio/ngx-translate-router`. More information at [LocalizeRouterConfig](#localizerouterconfig). 
+Apart from providing routes which are mandatory, and parser loader you can provide additional configuration for more granular setting of `@oengus/ngx-translate-router`. More information at [LocalizeRouterConfig](#localizerouterconfig). 
 
 ### Server side
 
-In order to use `@oengusio/ngx-translate-router` in Angular universal application (SSR) you need to:
+In order to use `@oengus/ngx-translate-router` in Angular universal application (SSR) you need to:
 
 1. [Initialize the module](#initialize-module)
-2. In case you opted for initializing with Http loader, you need to take care of static file location. `@oengusio/ngx-translate-router-http-loader` by default will try loading the config file from `assets/locales.json`. This is a relative path which won't work with SSR. You could use one of the following approaches,
+2. In case you opted for initializing with Http loader, you need to take care of static file location. `@oengus/ngx-translate-router-http-loader` by default will try loading the config file from `assets/locales.json`. This is a relative path which won't work with SSR. You could use one of the following approaches,
     1. Creating a factory function to override the default location with an absolute URL 
         ```ts
         export function localizeLoaderFactory(translate: TranslateService, location: Location, settings: LocalizeRouterSettings, http: HttpClient) {
@@ -290,7 +290,7 @@ imports: [
 
 ### How it works
 
-`@oengusio/ngx-translate-router` intercepts Router initialization and translates each `path` and `redirectTo` path of Routes.
+`@oengus/ngx-translate-router` intercepts Router initialization and translates each `path` and `redirectTo` path of Routes.
 The translation process is done with [ngx-translate](https://github.com/ngx-translate/core). In order to separate 
 router translations from normal application translations we use `prefix`. Default value for prefix is `ROUTES.`. Finally, in order to avoid accidentally translating a URL segment that should not be translated, you can optionally use `escapePrefix` so the prefix gets stripped and the segment doesn't get translated. Default `escapePrefix` is unset. 
 
@@ -306,7 +306,7 @@ Example to escape the translation of the segment with `escapePrefix: '!'`
 { path: '!home/first' ... } -> '/fr/home/premier'
 ```
 
-Upon every route change `@oengusio/ngx-translate-router` kicks in to check if there was a change to language. Translated routes are prepended with two letter language code:
+Upon every route change `@oengus/ngx-translate-router` kicks in to check if there was a change to language. Translated routes are prepended with two letter language code:
 ```
 http://yourpath/home -> http://yourpath/en/home
 ```
@@ -528,7 +528,7 @@ export function localizeLoaderFactory(translate: TranslateService, location: Loc
 ## API
 ### LocalizeRouterModule
 #### Methods:
-- `forRoot(routes: Routes, config: LocalizeRouterConfig = {}): ModuleWithProviders`: Main initializer for @oengusio/ngx-translate-router. Can provide custom configuration for more granular settings.
+- `forRoot(routes: Routes, config: LocalizeRouterConfig = {}): ModuleWithProviders`: Main initializer for @oengus/ngx-translate-router. Can provide custom configuration for more granular settings.
 - `forChild(routes: Routes): ModuleWithProviders`: Child module initializer for providing child routes.
 ### LocalizeRouterConfig
 #### Properties

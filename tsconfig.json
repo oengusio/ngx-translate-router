@@ -17,19 +17,19 @@
       "dom"
     ],
     "paths": {
-      "@oengusio/ngx-translate-router": [
+      "@oengus/ngx-translate-router": [
         "dist/ngx-translate-router"
       ],
-      "@oengusio/ngx-translate-router/*": [
+      "@oengus/ngx-translate-router/*": [
         "dist/ngx-translate-router/*"
       ],
-      "@oengusio/ngx-translate-router-http-loader": [
+      "@oengus/ngx-translate-router-http-loader": [
         "dist/ngx-translate-router-http-loader"
       ],
-      "@oengusio/ngx-translate-router-http-loader/*": [
+      "@oengus/ngx-translate-router-http-loader/*": [
         "dist/ngx-translate-router-http-loader/*"
       ],
-      "@oengusio/ngx-translate-router-scully-plugin": [
+      "@oengus/ngx-translate-router-scully-plugin": [
         "dist/ngx-translate-router-scully-plugin/ngx-translate-router-scully-plugin",
         "dist/ngx-translate-router-scully-plugin"
       ]

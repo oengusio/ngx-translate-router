@@ -1,5 +1,5 @@
 {
-  "name": "@oengusio/ngx-translate-router-http-loader",
+  "name": "@oengus/ngx-translate-router-http-loader",
   "version": "3.0.0",
   "homepage": "https://github.com/oengusio/ngx-translate-router#readme",
   "license" : "MIT",
@@ -9,7 +9,7 @@
     "url": "https://github.com/gilsdav"
   },
   "peerDependencies": {
-    "@oengusio/ngx-translate-router": ">=7.1.0",
+    "@oengus/ngx-translate-router": ">=7.1.0",
     "@angular/common": ">=16.2.12",
     "@angular/core": ">=16.2.12",
     "@angular/router": ">=16.2.12",

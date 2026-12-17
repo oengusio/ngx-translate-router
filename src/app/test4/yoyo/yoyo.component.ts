@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { LocalizeRouterPipe } from '@oengusio/ngx-translate-router';
+import { LocalizeRouterPipe } from '@oengus/ngx-translate-router';
 
 @Component({
   selector: 'app-yoyo',

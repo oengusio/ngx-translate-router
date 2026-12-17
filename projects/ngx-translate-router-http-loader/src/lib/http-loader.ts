@@ -1,4 +1,4 @@
-import { LocalizeParser, LocalizeRouterSettings } from '@oengusio/ngx-translate-router';
+import { LocalizeParser, LocalizeRouterSettings } from '@oengus/ngx-translate-router';
 import { TranslateService } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { Routes } from '@angular/router';

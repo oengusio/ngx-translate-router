@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { UrlSegment, UrlMatchResult, RouterModule, Routes } from '@angular/router';
 
-import { LocalizeRouterModule, LocalizedMatcherUrlSegment } from '@oengusio/ngx-translate-router';
+import { LocalizeRouterModule, LocalizedMatcherUrlSegment } from '@oengus/ngx-translate-router';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { MatcherComponent } from './matcher.component';
