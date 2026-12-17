@@ -2,8 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes, UrlSegment, UrlMatchResult } from '@angular/router';
 
-import { LocalizeRouterModule, LocalizedMatcherUrlSegment } from '@oengusio/ngx-translate-router';
-import { TranslateModule } from '@ngx-translate/core';
+import { LocalizeRouterModule, LocalizedMatcherUrlSegment } from '@oengus/ngx-translate-router';
 
 import { MatcherDetailComponent } from './matcher-detail.component';
 
@@ -50,7 +49,6 @@ const routes: Routes = [
         CommonModule,
         RouterModule.forChild(routes),
         LocalizeRouterModule.forChild(routes),
-        TranslateModule.forChild(),
         MatcherDetailComponent
     ],
     exports: [

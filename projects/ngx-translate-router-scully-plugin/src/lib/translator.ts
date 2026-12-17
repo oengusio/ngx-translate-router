@@ -1,19 +1,20 @@
-import { ManualParserLoader, CacheMechanism } from '@oengusio/ngx-translate-router';
-import { TranslateService, TranslateDefaultParser, TranslateStore, FakeMissingTranslationHandler } from '@ngx-translate/core';
+// The fesm2022 bundles of @ngx-translate/core use JIT-declare metadata: loading
+// them in a bare Node context throws ("needs to be compiled using the JIT
+// compiler") unless @angular/compiler is available. Import it first so the
+// compiler is registered before the other requires run.
+import '@angular/compiler';
+import { createEnvironmentInjector, runInInjectionContext, inject } from '@angular/core';
+import { ManualParserLoader, CacheMechanism } from '@oengus/ngx-translate-router';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { Location, LocationStrategy, LocationChangeListener } from '@angular/common';
 import { join } from 'path';
 
-const translateService = new TranslateService(
-  new TranslateStore(),
-  null,
-  null,
-  new TranslateDefaultParser(),
-  new FakeMissingTranslationHandler(),
-  null,
-  null,
-  null,
-  null
-);
+// TranslateService has a no-arg constructor that resolves everything through
+// inject(), so it must be created inside an injection context. A standalone
+// environment injector built from provideTranslateService() gives us exactly
+// that outside of a browser/SSR Angular app (this runs in the Scully CLI).
+const translateInjector = createEnvironmentInjector(provideTranslateService(), null);
+const translateService = runInInjectionContext(translateInjector, () => inject(TranslateService));
 
 class MyLocationStrategy extends LocationStrategy {
   path(includeHash?: boolean): string {
@@ -21,6 +22,9 @@ class MyLocationStrategy extends LocationStrategy {
   }
   prepareExternalUrl(internal: string): string {
     throw new Error('prepareExternalUrl not implemented.');
+  }
+  getState(): unknown {
+    throw new Error('getState not implemented.');
   }
   pushState(state: any, title: string, url: string, queryParams: string): void {
     throw new Error('pushState not implemented.');
@@ -44,7 +48,7 @@ class MyLocationStrategy extends LocationStrategy {
 
 }
 
-const parser = new ManualParserLoader(translateService, new Location(new MyLocationStrategy(), null), {
+const parser = new ManualParserLoader(translateService, new Location(new MyLocationStrategy()), {
   alwaysSetPrefix: true,
   useCachedLang: false,
   defaultLangFunction: () => 'en',
@@ -67,6 +71,12 @@ export async function parseRoutes(routes: any[], config: any) {
 async function translateRoutes(lang, filePath, routeList, defaultLang) {
   // @ts-ignore
   return await import(join(process.cwd(), filePath)).then(translation => {
+    // Feed the translations into the service store so the parser's
+    // getParsedResult() lookups resolve against this language.
+    translateService.setTranslation(lang, translation);
+    // The store already holds `lang`, so use() resolves synchronously and
+    // updates the service's current language.
+    translateService.use(lang);
     // @ts-ignore
     parser._translationObject = translation;
     parser.currentLang = lang;

@@ -8,7 +8,6 @@ import {
   RouterModule, Routes, RouteReuseStrategy, Router, RouterConfigurationFeature
 } from '@angular/router';
 import { LocalizeRouterPipe } from './localize-router.pipe';
-import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule, Location } from '@angular/common';
 import {
   ALWAYS_SET_PREFIX,
@@ -120,7 +119,7 @@ function createLocalizeRouterProviders(routes: Routes, config: LocalizeRouterCon
 }
 
 @NgModule({
-  imports: [CommonModule, RouterModule, TranslateModule, LocalizeRouterPipe],
+  imports: [CommonModule, RouterModule, LocalizeRouterPipe],
   exports: [LocalizeRouterPipe]
 })
 export class LocalizeRouterModule {

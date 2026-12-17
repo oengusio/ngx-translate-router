@@ -1,6 +1,6 @@
 {
-  "name": "@oengusio/ngx-translate-router-scully-plugin",
-  "version": "0.0.2",
+  "name": "@oengus/ngx-translate-router-scully-plugin",
+  "version": "0.1.0",
   "homepage": "https://github.com/oengusio/ngx-translate-router/tree/master/projects/ngx-translate-router-scully-plugin#readme",
   "license" : "MIT",
   "author": {
@@ -10,8 +10,9 @@
   },
   "peerDependencies": {
     "@angular/common": ">=16.2.12",
-    "@ngx-translate/core": ">=16.2.12",
-    "@oengusio/ngx-translate-router": ">=7.1.0",
+    "@angular/compiler": ">=18.0.0",
+    "@ngx-translate/core": ">=18.0.0",
+    "@oengus/ngx-translate-router": ">=9.0.0",
     "@scullyio/scully": ">=0.0.102"
   },
   "dependencies": {
