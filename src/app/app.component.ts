@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { LocalizeRouterService, LocalizeRouterPipe } from '@oengus/ngx-translate-router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
@@ -12,7 +12,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
     RouterLink,
     RouterOutlet,
     LocalizeRouterPipe,
-    TranslateModule
+    TranslatePipe
   ]
 })
 export class AppComponent implements OnInit {

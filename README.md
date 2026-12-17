@@ -31,6 +31,7 @@ Based on and extension of [ngx-translate](https://github.com/ngx-translate/core)
 | 17              | 7.1.0            | 2.0.0       | active | optional standalone API  |
 | 18              | 7.2.1            | 2.0.0       | active |                          |
 | 18              | 8.0.0            | 2.0.0       | active | @ngx-translate/core v17+ |
+| 18              | 9.0.0            | 4.0.0       | active | @ngx-translate/core v18  |
 
 Demo project can be found under sub folder `src`.
 
@@ -83,11 +84,13 @@ In order to use `@oengus/ngx-translate-router` you must initialize it with follo
 `import {LocalizeRouterModule} from '@oengus/ngx-translate-router';`
 Module can be initialized either using static file or manually by passing necessary values.
 
-*Be careful to import this module after the standard RouterModule and the TranslateModule. This should be done for the main router as well as for lazy loaded ones.*
+*Be careful to import this module after the standard RouterModule, and provide the ngx-translate service with `provideTranslateService()` in your providers (`TranslateModule` was removed in @ngx-translate/core v18). This should be done for the main router as well as for lazy loaded ones.*
 
 ```ts
+providers: [
+  provideTranslateService(),
+],
 imports: [
-  TranslateModule.forRoot(),
   RouterModule.forRoot(routes),
   LocalizeRouterModule.forRoot(routes) // <--
 ]
@@ -104,7 +107,7 @@ Parameters for this function are exactly the same as for `LocalizeRouterModule.f
 ```ts
 providers: [
   provideHttpClient(withFetch()),
-  importProvidersFrom(TranslateModule.forRoot()),
+  provideTranslateService(),
   provideRouter(
     routes,
     withDisabledInitialNavigation(),
@@ -133,7 +136,7 @@ import {BrowserModule} from "@angular/platform-browser";
 import {NgModule} from '@angular/core';
 import {Location} from '@angular/common';
 import {HttpClientModule, HttpClient} from '@angular/common/http';
-import {TranslateModule} from '@ngx-translate/core';
+import {provideTranslateService, provideTranslateHttpLoader} from '@ngx-translate/core';
 import {LocalizeRouterModule} from '@oengus/ngx-translate-router';
 import {LocalizeRouterHttpLoader} from '@oengus/ngx-translate-router-http-loader';
 import {RouterModule} from '@angular/router';
@@ -144,7 +147,6 @@ import {routes} from './app.routes';
   imports: [
     BrowserModule,
     HttpClientModule,
-    TranslateModule.forRoot(),
     RouterModule.forRoot(routes),
     LocalizeRouterModule.forRoot(routes, {
       parser: {
@@ -153,6 +155,11 @@ import {routes} from './app.routes';
             new LocalizeRouterHttpLoader(translate, location, settings, http),
         deps: [TranslateService, Location, LocalizeRouterSettings, HttpClient]
       }
+    })
+  ],
+  providers: [
+    provideTranslateService({
+      loader: provideTranslateHttpLoader({ prefix: './assets/locales/', suffix: '.json' })
     })
   ],
   bootstrap: [AppComponent]
@@ -166,7 +173,6 @@ If you are using child modules or routes you need to initialize them with `forCh
 ```ts
 @NgModule({
   imports: [
-    TranslateModule,
     RouterModule.forChild(routes),
     LocalizeRouterModule.forChild(routes)
   ],
@@ -174,6 +180,8 @@ If you are using child modules or routes you need to initialize them with `forCh
 })
 export class ChildModule { }
 ```
+
+The root `provideTranslateService()` also covers lazy loaded modules, so no translate setup is needed in child modules. Only add `provideChildTranslateService()` to a lazy route's `providers` if that subtree needs its own connected translation service (or `provideTranslateService()` for a fully isolated one).
 
 #### Manual initialization
    With manual initialization you need to provide information directly:
